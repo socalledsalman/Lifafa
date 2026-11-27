@@ -13,7 +13,9 @@ jobs:
 
       - name: Unzip Lifafa project
         run: |
-          if [ -f "lifafa-sms-app-v3.zip" ]; then
+          if [ -f "lifafa-sms-app-v4.zip" ]; then
+            unzip -o lifafa-sms-app-v4.zip -d .
+          elif [ -f "lifafa-sms-app-v3.zip" ]; then
             unzip -o lifafa-sms-app-v3.zip -d .
           else
             unzip -o lifafa-sms-app.zip -d .
@@ -35,7 +37,7 @@ jobs:
           cp android-overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           mkdir -p android/app/src/main/java/com/lifafa/sms
           cp android-overlay/java/com/lifafa/sms/*.java android/app/src/main/java/com/lifafa/sms/
-          rm -f android/app/src/main/res/drawable*/splash.png android/app/src/main/res/drawable*/ic_launcher_foreground.png android/app/src/main/res/mipmap*/ic_launcher_foreground.png
+          rm -f android/app/src/main/res/drawable*/splash.png android/app/src/main/res/drawable*/ic_launcher_foreground.* android/app/src/main/res/mipmap*/ic_launcher_foreground.*
           cp -r android-overlay/res/* android/app/src/main/res/
           npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
