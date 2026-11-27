@@ -13,10 +13,10 @@ jobs:
 
       - name: Unzip Lifafa project
         run: |
-          if [ -f "lifafa-sms-app-v4.zip" ]; then
+          if [ -f "lifafa-sms-app-v5.zip" ]; then
+            unzip -o lifafa-sms-app-v5.zip -d .
+          elif [ -f "lifafa-sms-app-v4.zip" ]; then
             unzip -o lifafa-sms-app-v4.zip -d .
-          elif [ -f "lifafa-sms-app-v3.zip" ]; then
-            unzip -o lifafa-sms-app-v3.zip -d .
           else
             unzip -o lifafa-sms-app.zip -d .
           fi
